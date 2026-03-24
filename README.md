@@ -31,7 +31,7 @@ Endpoints
 Exemplo de POST
 {
   "titulo": "Livro Teste",
-  "autor": "Yukio",
+  "autor": "Raul",
   "ano": 2023,
   "genero": "Teste",
   "quantidade": 5
