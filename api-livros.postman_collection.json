@@ -72,7 +72,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"titulo\": \"Livro Novo\",\r\n  \"autor\": \"YUKIO\",\r\n  \"ano\": 2024,\r\n  \"genero\": \"Teste\",\r\n  \"quantidade\": 5\r\n}",
+          "raw": "{\r\n  \"titulo\": \"Livro Novo\",\r\n  \"autor\": \"RAUL\",\r\n  \"ano\": 2024,\r\n  \"genero\": \"Teste\",\r\n  \"quantidade\": 5\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -100,7 +100,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"titulo\": \"Livro Atualizado\",\r\n  \"autor\": \"yukio\",\r\n  \"ano\": 2023,\r\n  \"genero\": \"Teste\",\r\n  \"quantidade\": 50\r\n}",
+          "raw": "{\r\n  \"titulo\": \"Livro Atualizado\",\r\n  \"autor\": \"raul\",\r\n  \"ano\": 2023,\r\n  \"genero\": \"Teste\",\r\n  \"quantidade\": 50\r\n}",
           "options": {
             "raw": {
               "language": "json"
