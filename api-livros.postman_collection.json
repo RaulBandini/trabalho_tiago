@@ -1,182 +1,527 @@
 {
   "info": {
     "_postman_id": "57083f75-654d-4cbc-aa78-4a7184577af4",
-    "name": "api-livros",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "53405925",
-    "_collection_link": "https://go.postman.co/collection/53405925-57083f75-654d-4cbc-aa78-4a7184577af4?source=collection_link"
+    "name": "API de Livros v2.0",
+    "description": "Coleção completa da API de Livros com JWT, relacionamentos, filtros, ordenação e paginação.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
   "item": [
     {
-      "name": "GET LIVROS",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:3000/livros",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "livros"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "GET",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:3000/",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            ""
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "GET ID",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:3000/livros/3",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "livros",
-            "3"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"titulo\": \"Livro Novo\",\r\n  \"autor\": \"RAUL\",\r\n  \"ano\": 2024,\r\n  \"genero\": \"Teste\",\r\n  \"quantidade\": 5\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+      "name": "Geral",
+      "item": [
+        {
+          "name": "GET / - Status da API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
             }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:3000/livros",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "livros"
-          ]
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "PUT",
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"titulo\": \"Livro Atualizado\",\r\n  \"autor\": \"raul\",\r\n  \"ano\": 2023,\r\n  \"genero\": \"Teste\",\r\n  \"quantidade\": 50\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "POST /auth/register - Cadastrar",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João Silva\",\n  \"email\": \"joao@email.com\",\n  \"senha\": \"senha123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "http://localhost:3000/livros/3",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "livros",
-            "3"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "DELETE",
-      "request": {
-        "method": "DELETE",
-        "header": []
-      },
-      "response": []
-    },
-    {
-      "name": "ERRO 400",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"autor\": \"Teste\",\r\n  \"ano\": 2024,\r\n  \"genero\": \"Teste\",\r\n  \"quantidade\": 5\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "POST /auth/login - Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"joao@email.com\",\n  \"senha\": \"senha123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "http://localhost:3000/livros",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "livros"
-          ]
+        {
+          "name": "POST /auth/login - Credenciais erradas (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"joao@email.com\",\n  \"senha\": \"senhaERRADA\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "ERRO 404",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:3000/livros/999",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "livros",
-            "999"
-          ]
+      "name": "Gêneros (Público)",
+      "item": [
+        {
+          "name": "GET /generos - Listar todos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/generos",
+              "host": ["{{base_url}}"],
+              "path": ["generos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /generos/:id - Buscar por ID com livros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/generos/1",
+              "host": ["{{base_url}}"],
+              "path": ["generos", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /generos/999 - Não encontrado (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/generos/999",
+              "host": ["{{base_url}}"],
+              "path": ["generos", "999"]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
+    },
+    {
+      "name": "Gêneros (Protegido 🔒)",
+      "item": [
+        {
+          "name": "POST /generos - Criar",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Policial\",\n  \"descricao\": \"Investigações, detetives e crimes\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/generos",
+              "host": ["{{base_url}}"],
+              "path": ["generos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /generos/:id - Atualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Policial\",\n  \"descricao\": \"Descrição atualizada\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/generos/9",
+              "host": ["{{base_url}}"],
+              "path": ["generos", "9"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /generos/:id - Deletar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/generos/9",
+              "host": ["{{base_url}}"],
+              "path": ["generos", "9"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /generos/:id - Com livros (400)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/generos/1",
+              "host": ["{{base_url}}"],
+              "path": ["generos", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /generos - Sem token (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Teste\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/generos",
+              "host": ["{{base_url}}"],
+              "path": ["generos"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Livros (Público)",
+      "item": [
+        {
+          "name": "GET /livros - Listar todos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/livros",
+              "host": ["{{base_url}}"],
+              "path": ["livros"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /livros - Filtrar por gênero",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/livros?genero_id=2",
+              "host": ["{{base_url}}"],
+              "path": ["livros"],
+              "query": [{ "key": "genero_id", "value": "2" }]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /livros - Filtrar por autor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/livros?autor=Orwell",
+              "host": ["{{base_url}}"],
+              "path": ["livros"],
+              "query": [{ "key": "autor", "value": "Orwell" }]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /livros - Filtrar por título",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/livros?titulo=harry",
+              "host": ["{{base_url}}"],
+              "path": ["livros"],
+              "query": [{ "key": "titulo", "value": "harry" }]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /livros - Filtrar por período",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/livros?ano_min=1900&ano_max=1960",
+              "host": ["{{base_url}}"],
+              "path": ["livros"],
+              "query": [
+                { "key": "ano_min", "value": "1900" },
+                { "key": "ano_max", "value": "1960" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /livros - Ordenar por ano DESC",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/livros?ordem=ano&direcao=desc",
+              "host": ["{{base_url}}"],
+              "path": ["livros"],
+              "query": [
+                { "key": "ordem", "value": "ano" },
+                { "key": "direcao", "value": "desc" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /livros - Paginação (página 2)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/livros?pagina=2&limite=5",
+              "host": ["{{base_url}}"],
+              "path": ["livros"],
+              "query": [
+                { "key": "pagina", "value": "2" },
+                { "key": "limite", "value": "5" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /livros - Filtros combinados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/livros?genero_id=2&ordem=ano&direcao=asc&pagina=1&limite=5",
+              "host": ["{{base_url}}"],
+              "path": ["livros"],
+              "query": [
+                { "key": "genero_id", "value": "2" },
+                { "key": "ordem", "value": "ano" },
+                { "key": "direcao", "value": "asc" },
+                { "key": "pagina", "value": "1" },
+                { "key": "limite", "value": "5" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /livros/:id - Buscar por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/livros/1",
+              "host": ["{{base_url}}"],
+              "path": ["livros", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /livros/999 - Não encontrado (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/livros/999",
+              "host": ["{{base_url}}"],
+              "path": ["livros", "999"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Livros (Protegido 🔒)",
+      "item": [
+        {
+          "name": "POST /livros - Criar livro",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Livro Teste\",\n  \"autor\": \"Autor Teste\",\n  \"ano\": 2024,\n  \"genero_id\": 1,\n  \"quantidade\": 5\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/livros",
+              "host": ["{{base_url}}"],
+              "path": ["livros"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /livros/:id - Atualizar livro",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Livro Atualizado\",\n  \"autor\": \"Autor Atualizado\",\n  \"ano\": 2023,\n  \"genero_id\": 2,\n  \"quantidade\": 10\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/livros/1",
+              "host": ["{{base_url}}"],
+              "path": ["livros", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /livros/:id - Deletar livro",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/livros/22",
+              "host": ["{{base_url}}"],
+              "path": ["livros", "22"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /livros - Campos faltando (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"autor\": \"Sem Titulo\",\n  \"ano\": 2024,\n  \"genero_id\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/livros",
+              "host": ["{{base_url}}"],
+              "path": ["livros"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /livros - Gênero inexistente (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Livro X\",\n  \"autor\": \"Autor\",\n  \"ano\": 2024,\n  \"genero_id\": 999,\n  \"quantidade\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/livros",
+              "host": ["{{base_url}}"],
+              "path": ["livros"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /livros - Sem token (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Livro\",\n  \"autor\": \"Autor\",\n  \"ano\": 2024,\n  \"genero_id\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/livros",
+              "host": ["{{base_url}}"],
+              "path": ["livros"]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ]
 }
